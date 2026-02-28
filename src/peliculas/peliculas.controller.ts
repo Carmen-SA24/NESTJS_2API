@@ -58,6 +58,12 @@ export class PeliculasController {
     return this.peliculasService.findByLengthLess(Number(length));
   }
 
+  // Busca películas entre dos años (inclusive)
+  @Get('between-years/:start/:end')
+  findBetweenYears(@Param('start') start: string, @Param('end') end: string) {
+    return this.peliculasService.findBetweenYears(Number(start), Number(end));
+  }
+
   // Busca una película por id
   @Get(':id')
   findOne(@Param('id') id: string) {

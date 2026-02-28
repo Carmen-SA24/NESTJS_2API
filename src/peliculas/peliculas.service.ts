@@ -1,7 +1,7 @@
 // Funciones para películas
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, MoreThan, LessThan } from 'typeorm';
+import { Repository, MoreThan, LessThan, Between } from 'typeorm';
 import { Pelicula } from './entities/pelicula.entity';
 import { CreatePeliculaDto } from './dto/create-pelicula.dto';
 import { UpdatePeliculaDto } from './dto/update-pelicula.dto';
@@ -50,9 +50,15 @@ export class PeliculasService {
     return this.peliculaRepository.find({ where: { length_minutes: MoreThan(length) } });
   }
 
+
   // Con duración menor
   findByLengthLess(length: number) {
     return this.peliculaRepository.find({ where: { length_minutes: LessThan(length) } });
+  }
+
+  // Entre dos años (inclusive)
+  findBetweenYears(start: number, end: number) {
+    return this.peliculaRepository.find({ where: { year: Between(start, end) } });
   }
 
   // Por id
